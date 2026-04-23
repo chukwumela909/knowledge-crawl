@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-braun-casing: #EBE8E0;
+  --color-braun-casing-dark: #DFDCD4;
+  --color-braun-orange: #f55000;
+  --color-braun-red: #d12e0e;
+  --color-braun-green: #407530;
+  --color-braun-black: #1a1a1a;
+  --color-braun-gray: #4d4d4d;
+  --color-braun-screen: #212220; /* Dark matte calculator glass */
+  --color-lcd-text: #F2F2F2; /* Whiteish LCD dots */
+  
+  --font-sans: var(--font-vt323), "Courier New", Courier, monospace;
+  --font-mono: var(--font-vt323), "Courier New", Courier, monospace;
+  
+  /* Super realistic 3D Drop shadow for the main casing */
+  --shadow-device: 
+    inset 2px 2px 4px rgba(255, 255, 255, 0.9), 
+    inset -3px -3px 6px rgba(0, 0, 0, 0.05), 
+    0px 10px 0px #C5C2BA, 
+    0px 12px 10px rgba(0, 0, 0, 0.15), 
+    20px 30px 40px rgba(0, 0, 0, 0.12),
+    40px 60px 100px rgba(0, 0, 0, 0.15);
+
+  --shadow-screen-inset: inset 6px 8px 12px rgba(0,0,0,0.6), inset -2px -2px 6px rgba(255,255,255,0.08), inset 0px 0px 4px rgba(0,0,0,0.8);
+  
+  /* Chunkier buttons with more depth, like the Record/Play reference */
+  --shadow-btn-up: inset 2px 2px 4px rgba(255,255,255,0.9), inset -2px -4px 6px rgba(0,0,0,0.25), 0px 6px 0px #B5B2AA, 0px 10px 15px rgba(0,0,0,0.3);
+  --shadow-btn-orange-up: inset 2px 2px 4px rgba(255,255,255,0.6), inset -2px -4px 6px rgba(110,35,0,0.5), 0px 6px 0px #A83B00, 0px 10px 15px rgba(0,0,0,0.3);
+  
+  /* Rough, complete bottom out */
+  --shadow-btn-down: inset 3px 6px 8px rgba(0,0,0,0.4), inset -1px -1px 3px rgba(255,255,255,0.5), 0px 0px 0px transparent, 0px 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Strictly enforce light mode surface */
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: #f2f2f2;
+  color: #1a1a1a;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 0;
+  /* Studio lighting using stacked radial gradients + very subtle desk texture */
+  background-image: 
+    radial-gradient(circle at 40% 20%, #ffffff 0%, transparent 65%),
+    radial-gradient(circle at 80% 90%, #e6e6e6 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.02'/%3E%3C/svg%3E");
+}
+
+/* Base typography styling to ensure crisp rendering */
+h1, h2, h3, h4, h5, h6, p, button, input {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: none;
+}
